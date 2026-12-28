@@ -26,6 +26,9 @@ import {
 	Toilet,
 	TreePine,
 	Umbrella,
+	Backpack,
+	Target,
+	Trees,
 	UtensilsCrossed,
 	WavesHorizontal,
 	type LucideIcon
@@ -65,7 +68,13 @@ export const SUPPORTED_ICONS: Record<string, LucideIcon> = {
 	bike: Bike,
 	route: Route,
 	navigation: Navigation,
-	settings: Settings
+	settings: Settings,
+	trees: Trees,
+	target: Target,
+	backpack: Backpack,
+	// Aliases for names stored in imported data.
+	waves: WavesHorizontal,
+	utensils: UtensilsCrossed
 };
 
 export const ICON_OPTIONS: Array<{ value: string; label: string }> = Object.keys(SUPPORTED_ICONS).map(
@@ -121,7 +130,13 @@ const ACTIVITY_ICON_BY_KEY: Record<string, LucideIcon> = {
 	winter: Snowflake,
 	sports: Snowflake,
 	snowflake: Snowflake,
-	mountainsnow: MountainSnow
+	mountainsnow: MountainSnow,
+	walking: Footprints,
+	snowshoeing: MountainSnow,
+	hunting: Target,
+	backpacking: Backpack,
+	biking: Bike,
+	kayaking: WavesHorizontal
 };
 
 /** Resolve any supported icon name (kebab, PascalCase, or slug) to a component. */

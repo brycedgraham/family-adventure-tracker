@@ -41,6 +41,29 @@ describe('activity icon resolution', () => {
 		}
 	});
 
+	it('resolves icons used by imported activities (trees, target, backpack, waves, utensils)', () => {
+		expect(resolveIcon('trees')).not.toBeNull();
+		expect(resolveIcon('target')).not.toBeNull();
+		expect(resolveIcon('backpack')).not.toBeNull();
+		expect(resolveIcon('waves')).toBe(resolveIcon('waves-horizontal'));
+		expect(resolveIcon('utensils')).toBe(resolveIcon('utensils-crossed'));
+		for (const activity of [
+			{ slug: 'playground', name: 'Playground', icon: 'trees' },
+			{ slug: 'hunting', name: 'Hunting', icon: 'target' },
+			{ slug: 'backpacking', name: 'Backpacking', icon: 'backpack' },
+			{ slug: 'kayaking', name: 'Kayaking', icon: 'waves' },
+			{ slug: 'dining', name: 'Dining', icon: 'utensils' }
+		]) {
+			expect(resolveActivityIcon(activity)).not.toBe(FALLBACK_ICON);
+		}
+	});
+
+	it('resolves the six non-seeded activity slugs by slug alone', () => {
+		for (const slug of ['walking', 'snowshoeing', 'hunting', 'backpacking', 'biking', 'kayaking']) {
+			expect(resolveActivityIcon(slug)).not.toBe(FALLBACK_ICON);
+		}
+	});
+
 	it('exposes the supported icon names for the tag manager selector', () => {
 		expect(ICON_OPTIONS.map((option) => option.value)).toEqual(Object.keys(SUPPORTED_ICONS));
 		expect(ICON_OPTIONS.length).toBeGreaterThan(0);

@@ -104,10 +104,55 @@ export const exportPlaceSchema = z.object({
 		.default([])
 });
 
+/**
+ * Import-tolerant place schema: accepts the flat app export format plus the
+ * hand-authored variant used by seed files — a nested `amenities` object,
+ * `activities` instead of `activity_slugs`, and `is_favorite` as 0/1.
+ * Output is always the flat `exportPlaceSchema` shape.
+ */
+export const importPlaceSchema = exportPlaceSchema
+	.extend({
+		// Flat fields are optional here (no defaults) so the transform can tell
+		// an explicit value apart from the variant aliases.
+		has_restrooms: z.boolean().optional(),
+		has_water_wading: z.boolean().optional(),
+		has_shade: z.boolean().optional(),
+		has_cell_service: z.boolean().optional(),
+		activity_slugs: z.array(z.string()).optional(),
+		is_favorite: z.union([z.boolean(), z.literal(0), z.literal(1)]).optional(),
+		amenities: z
+			.object({
+				restrooms: z.boolean().optional(),
+				water_wading: z.boolean().optional(),
+				shade: z.boolean().optional(),
+				cell_service: z.boolean().optional()
+			})
+			.optional(),
+		activities: z.array(z.string()).optional()
+	})
+	.transform((place) => {
+		const { amenities, activities, ...rest } = place;
+		return {
+			...rest,
+			has_restrooms: rest.has_restrooms ?? amenities?.restrooms ?? false,
+			has_water_wading: rest.has_water_wading ?? amenities?.water_wading ?? false,
+			has_shade: rest.has_shade ?? amenities?.shade ?? false,
+			has_cell_service: rest.has_cell_service ?? amenities?.cell_service ?? false,
+			activity_slugs: rest.activity_slugs ?? activities ?? [],
+			is_favorite: place.is_favorite === 1 || place.is_favorite === true
+		};
+	});
+
 export const importPayloadSchema = z.object({
 	schema_version: z.literal(1),
 	exported_at: z.string().optional(),
-	settings: z.record(z.string(), z.string()).default({}),
+	// App settings are stored as strings; accept numbers (e.g. default_map_zoom: 10).
+	settings: z
+		.record(z.string(), z.union([z.string(), z.number()]))
+		.default({})
+		.transform((entries) =>
+			Object.fromEntries(Object.entries(entries).map(([key, value]) => [key, String(value)]))
+		),
 	activities: z
 		.array(
 			z.object({
@@ -118,7 +163,7 @@ export const importPayloadSchema = z.object({
 			})
 		)
 		.default([]),
-	places: z.array(exportPlaceSchema).default([])
+	places: z.array(importPlaceSchema).default([])
 });
 
 export type PlaceCreateInput = z.infer<typeof placeCreateSchema>;
