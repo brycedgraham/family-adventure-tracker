@@ -19,12 +19,18 @@ Requires Node 24 LTS (user-space via nvm/fnm recommended).
 ## Docker
 
 ```bash
+cp .env.example .env        # customize APP_PORT / ORIGIN if needed
 docker compose up --build
-# http://localhost:3000 — persistent volumes: ./data/db, ./data/photos, ./data/backups
+# http://localhost:3100 (or http://localhost:${APP_PORT}) — persistent
+# volumes: ./data/db, ./data/photos, ./data/backups
 ```
 
-Place the container behind your existing `cloudflared` tunnel; protect it
-with Cloudflare Access (Zero Trust).
+`APP_PORT` (default `3100`) is the host port; the container internal port
+stays `3000`. Set `ORIGIN` in `.env` to the public Cloudflare Tunnel
+hostname (e.g. `https://tracker.example.com`) so SvelteKit adapter-node
+accepts requests behind the tunnel. Point `cloudflared` at
+`http://localhost:${APP_PORT}` and protect the tunnel with Cloudflare
+Access (Zero Trust).
 
 ## Backups
 
