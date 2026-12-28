@@ -1,0 +1,15 @@
+services:
+  app:
+    build: .
+    container_name: family-adventure-tracker
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      FAT_PORT: 3000
+      FAT_HOST: 0.0.0.0
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./data/db:/app/data/db
+      - ./data/photos:/app/data/photos
+      - ./data/backups:/app/data/backups
