@@ -2,16 +2,16 @@ import Database from 'better-sqlite3';
 import { mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 
-export const DEFAULT_ACTIVITIES: Array<{ slug: string; name: string }> = [
-	{ slug: 'hiking', name: 'Hiking' },
-	{ slug: 'fishing', name: 'Fishing' },
-	{ slug: 'camping', name: 'Camping' },
-	{ slug: 'wildlife-photography', name: 'Wildlife & Photography' },
-	{ slug: 'playground', name: 'Playground' },
-	{ slug: 'swimming', name: 'Swimming' },
-	{ slug: 'day-trip', name: 'Day Trip' },
-	{ slug: 'dining', name: 'Dining' },
-	{ slug: 'winter-sports', name: 'Winter Sports' }
+export const DEFAULT_ACTIVITIES: Array<{ slug: string; name: string; icon: string }> = [
+	{ slug: 'hiking', name: 'Hiking', icon: 'mountain' },
+	{ slug: 'fishing', name: 'Fishing', icon: 'fish' },
+	{ slug: 'camping', name: 'Camping', icon: 'tent' },
+	{ slug: 'wildlife-photography', name: 'Wildlife & Photography', icon: 'camera' },
+	{ slug: 'playground', name: 'Playground', icon: 'ferris-wheel' },
+	{ slug: 'swimming', name: 'Swimming', icon: 'waves-horizontal' },
+	{ slug: 'day-trip', name: 'Day Trip', icon: 'car' },
+	{ slug: 'dining', name: 'Dining', icon: 'utensils-crossed' },
+	{ slug: 'winter-sports', name: 'Winter Sports', icon: 'snowflake' }
 ];
 
 export const SCHEMA_SQL = `
@@ -106,9 +106,13 @@ export function applyMigrations(db: Database.Database): void {
 }
 
 export function seedActivities(db: Database.Database): void {
-	const insert = db.prepare('INSERT OR IGNORE INTO activities (slug, name) VALUES (?, ?)');
+	const insert = db.prepare('INSERT OR IGNORE INTO activities (slug, name, icon) VALUES (?, ?, ?)');
+	const backfillIcon = db.prepare('UPDATE activities SET icon = ? WHERE slug = ? AND icon IS NULL');
 	const seed = db.transaction(() => {
-		for (const activity of DEFAULT_ACTIVITIES) insert.run(activity.slug, activity.name);
+		for (const activity of DEFAULT_ACTIVITIES) {
+			insert.run(activity.slug, activity.name, activity.icon);
+			backfillIcon.run(activity.icon, activity.slug);
+		}
 	});
 	seed();
 }

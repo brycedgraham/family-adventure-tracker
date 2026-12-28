@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
+	import { Download, LayoutList, Map, Plus, SlidersHorizontal } from '@lucide/svelte';
 	import FilterDrawer from '#lib/components/FilterDrawer.svelte';
 	import MapView from '#lib/components/MapView.svelte';
 	import PlaceCard from '#lib/components/PlaceCard.svelte';
@@ -22,12 +23,12 @@
 	<div class="flex flex-wrap items-center justify-between gap-3">
 		<h1 class="text-2xl font-bold">Places</h1>
 		<div class="flex gap-2">
-			<button class="rounded px-3 py-2 {view === 'list' ? 'bg-emerald-700 text-white' : 'bg-white'}" onclick={() => (view = 'list')}>List</button>
-			<button class="rounded px-3 py-2 {view === 'map' ? 'bg-emerald-700 text-white' : 'bg-white'}" onclick={() => (view = 'map')}>Map</button>
-			<button class="rounded bg-white px-3 py-2" onclick={() => (showFilters = !showFilters)}>Filters</button>
-			<a class="rounded bg-emerald-700 px-3 py-2 text-white" href="/api/export/gpx{data.query}">Export GPX</a>
-			<a class="rounded bg-emerald-700 px-3 py-2 text-white" href="/api/export/kml{data.query}">Export KML</a>
-			<a class="rounded bg-emerald-700 px-3 py-2 text-white" href="/places/new">+ Add place</a>
+			<button class="inline-flex items-center gap-1 rounded px-3 py-2 {view === 'list' ? 'bg-emerald-700 text-white' : 'bg-white'}" onclick={() => (view = 'list')}><LayoutList size={16} aria-hidden="true" /> List</button>
+			<button class="inline-flex items-center gap-1 rounded px-3 py-2 {view === 'map' ? 'bg-emerald-700 text-white' : 'bg-white'}" onclick={() => (view = 'map')}><Map size={16} aria-hidden="true" /> Map</button>
+			<button class="inline-flex items-center gap-1 rounded bg-white px-3 py-2" onclick={() => (showFilters = !showFilters)}><SlidersHorizontal size={16} aria-hidden="true" /> Filters</button>
+			<a class="inline-flex items-center gap-1 rounded bg-emerald-700 px-3 py-2 text-white" href="/api/export/gpx{data.query}"><Download size={16} aria-hidden="true" /> Export GPX</a>
+			<a class="inline-flex items-center gap-1 rounded bg-emerald-700 px-3 py-2 text-white" href="/api/export/kml{data.query}"><Download size={16} aria-hidden="true" /> Export KML</a>
+			<a class="inline-flex items-center gap-1 rounded bg-emerald-700 px-3 py-2 text-white" href="/places/new"><Plus size={16} aria-hidden="true" /> Add place</a>
 		</div>
 	</div>
 	{#if showFilters}

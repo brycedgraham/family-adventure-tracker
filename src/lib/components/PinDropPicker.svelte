@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { MapPin } from '@lucide/svelte';
 	import type { Map as LeafletMap, Marker } from 'leaflet';
 
 	interface Props {
@@ -40,5 +41,5 @@
 	});
 </script>
 
-<p class="text-sm text-slate-600">Tap the map to drop a pin for unmarked trailheads.</p>
+<p class="inline-flex items-center gap-1 text-sm text-slate-600"><MapPin size={16} aria-hidden="true" /> Tap the map to drop a pin for unmarked trailheads.</p>
 <div bind:this={container} class="h-64 w-full rounded-xl border" aria-label="Pin drop map"></div>

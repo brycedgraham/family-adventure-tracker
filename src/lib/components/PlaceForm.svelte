@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { Droplets, MapPin, Navigation, Signal, Snowflake, Star, Toilet, Umbrella } from '@lucide/svelte';
+	import ActivityIcon from './ActivityIcon.svelte';
 	import PinDropPicker from './PinDropPicker.svelte';
 	import type { Activity, Place, Season } from '#lib/types/types.ts';
 
@@ -106,7 +108,7 @@
 
 <form onsubmit={submit} class="space-y-5">
 	<div class="space-y-2 rounded-xl border bg-white p-4">
-		<h2 class="font-semibold">Google Maps link</h2>
+			<h2 class="inline-flex items-center gap-1 font-semibold"><Navigation size={18} aria-hidden="true" /> Google Maps link</h2>
 		<div class="flex gap-2">
 			<input class="min-w-0 flex-1 rounded border px-3 py-2" bind:value={mapsLink} placeholder="https://maps.app.goo.gl/…" inputmode="url" />
 			<button type="button" class="rounded bg-emerald-700 px-4 py-2 text-white disabled:opacity-50" disabled={busy} onclick={parseMapsLink}>Parse link</button>
@@ -148,7 +150,7 @@
 		<p class="font-semibold">Activities</p>
 		<div class="flex flex-wrap gap-3">
 			{#each activities as activity (activity.id)}
-				<label class="flex items-center gap-1"><input type="checkbox" bind:group={selectedActivities} value={activity.slug} /> {activity.name}</label>
+				<label class="flex items-center gap-1"><input type="checkbox" bind:group={selectedActivities} value={activity.slug} /> <ActivityIcon {activity} size={14} /> {activity.name}</label>
 			{/each}
 		</div>
 		<p class="font-semibold">Seasons</p>
@@ -158,17 +160,17 @@
 			{/each}
 		</div>
 		<div class="flex flex-wrap gap-4 text-sm">
-			<label class="flex items-center gap-1"><input type="checkbox" bind:checked={hasRestrooms} /> Restrooms</label>
-			<label class="flex items-center gap-1"><input type="checkbox" bind:checked={hasWaterWading} /> Water / wading</label>
-			<label class="flex items-center gap-1"><input type="checkbox" bind:checked={hasShade} /> Shade</label>
-			<label class="flex items-center gap-1"><input type="checkbox" bind:checked={hasCellService} /> Cell service</label>
-			<label class="flex items-center gap-1"><input type="checkbox" bind:checked={winterClosure} /> Winter closure</label>
-			<label class="flex items-center gap-1"><input type="checkbox" bind:checked={isFavorite} /> Favorite</label>
+			<label class="flex items-center gap-1"><input type="checkbox" bind:checked={hasRestrooms} /> <Toilet size={16} aria-hidden="true" /> Restrooms</label>
+			<label class="flex items-center gap-1"><input type="checkbox" bind:checked={hasWaterWading} /> <Droplets size={16} aria-hidden="true" /> Water / wading</label>
+			<label class="flex items-center gap-1"><input type="checkbox" bind:checked={hasShade} /> <Umbrella size={16} aria-hidden="true" /> Shade</label>
+			<label class="flex items-center gap-1"><input type="checkbox" bind:checked={hasCellService} /> <Signal size={16} aria-hidden="true" /> Cell service</label>
+			<label class="flex items-center gap-1"><input type="checkbox" bind:checked={winterClosure} /> <Snowflake size={16} aria-hidden="true" /> Winter closure</label>
+			<label class="flex items-center gap-1"><input type="checkbox" bind:checked={isFavorite} /> <Star size={16} aria-hidden="true" /> Favorite</label>
 		</div>
 	</div>
 
 	<div class="rounded-xl border bg-white p-4">
-		<h2 class="mb-2 font-semibold">Map pin (fallback)</h2>
+		<h2 class="mb-2 inline-flex items-center gap-1 font-semibold"><MapPin size={18} aria-hidden="true" /> Map pin (fallback)</h2>
 		<PinDropPicker bind:latitude bind:longitude onpick={() => {}} />
 	</div>
 

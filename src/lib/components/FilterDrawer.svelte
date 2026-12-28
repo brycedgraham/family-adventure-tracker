@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { Droplets, Signal, SlidersHorizontal, Snowflake, Star, Toilet, Umbrella } from '@lucide/svelte';
+	import ActivityIcon from './ActivityIcon.svelte';
 	import type { Activity, CostLevel, PlaceFilters, Season } from '#lib/types/types.ts';
 
 	interface Props {
@@ -48,7 +50,7 @@
 
 <section class="space-y-4 rounded-xl border bg-white p-4" aria-label="Filters">
 	<div class="flex items-center justify-between">
-		<h2 class="font-semibold">Filters</h2>
+		<h2 class="inline-flex items-center gap-1 font-semibold"><SlidersHorizontal size={18} aria-hidden="true" /> Filters</h2>
 		<button type="button" class="text-sm text-emerald-700 underline" onclick={() => onapply({ ...filters, max_drive_time: null, activities: [], activity_match: 'any', min_kid_friendly: null, max_difficulty: null, has_restrooms: false, has_water_wading: false, has_shade: false, has_cell_service: false, seasons: [], hide_winter_closures: false, cost_levels: [], q: '', favorites_only: false, sort: 'drive_time' })}>Clear</button>
 	</div>
 	<label class="block">Search
@@ -62,7 +64,7 @@
 		<div class="flex flex-wrap gap-2">
 			{#each activities as activity (activity.id)}
 				<label class="flex items-center gap-1 rounded-full border px-2 py-1 text-sm">
-					<input type="checkbox" bind:group={selectedActivities} value={activity.slug} /> {activity.name}
+					<input type="checkbox" bind:group={selectedActivities} value={activity.slug} /> <ActivityIcon {activity} size={14} /> {activity.name}
 				</label>
 			{/each}
 		</div>
@@ -92,10 +94,10 @@
 		</label>
 	</div>
 	<div class="flex flex-wrap gap-4 text-sm">
-		<label class="flex items-center gap-1"><input type="checkbox" bind:checked={hasRestrooms} /> Restrooms</label>
-		<label class="flex items-center gap-1"><input type="checkbox" bind:checked={hasWaterWading} /> Water / wading</label>
-		<label class="flex items-center gap-1"><input type="checkbox" bind:checked={hasShade} /> Shade</label>
-		<label class="flex items-center gap-1"><input type="checkbox" bind:checked={hasCellService} /> Cell service</label>
+		<label class="flex items-center gap-1"><input type="checkbox" bind:checked={hasRestrooms} /> <Toilet size={16} aria-hidden="true" /> Restrooms</label>
+		<label class="flex items-center gap-1"><input type="checkbox" bind:checked={hasWaterWading} /> <Droplets size={16} aria-hidden="true" /> Water / wading</label>
+		<label class="flex items-center gap-1"><input type="checkbox" bind:checked={hasShade} /> <Umbrella size={16} aria-hidden="true" /> Shade</label>
+		<label class="flex items-center gap-1"><input type="checkbox" bind:checked={hasCellService} /> <Signal size={16} aria-hidden="true" /> Cell service</label>
 	</div>
 	<div>
 		<p class="font-medium">Seasons</p>
@@ -113,8 +115,8 @@
 			{/each}
 		</div>
 	</div>
-	<label class="flex items-center gap-2"><input type="checkbox" bind:checked={hideWinterClosures} /> Hide winter closures</label>
-	<label class="flex items-center gap-2"><input type="checkbox" bind:checked={favoritesOnly} /> Favorites only</label>
+	<label class="flex items-center gap-2"><input type="checkbox" bind:checked={hideWinterClosures} /> <Snowflake size={16} aria-hidden="true" /> Hide winter closures</label>
+	<label class="flex items-center gap-2"><input type="checkbox" bind:checked={favoritesOnly} /> <Star size={16} aria-hidden="true" /> Favorites only</label>
 	<label class="block">Sort
 		<select class="mt-1 w-full rounded border px-3 py-2" bind:value={sort}>
 			<option value="drive_time">Drive time (shortest first)</option>

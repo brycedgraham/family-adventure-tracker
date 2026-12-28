@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { Baby, Car, Gauge, Mountain, Snowflake, Star } from '@lucide/svelte';
+	import ActivityIcon from './ActivityIcon.svelte';
 	import type { Place } from '#lib/types/types.ts';
 
 	interface Props {
@@ -15,24 +17,26 @@
 			<img src={`/photos/${cover.thumbnail_filename}`} alt={place.name} class="h-44 w-full object-cover" loading="lazy" />
 		</a>
 	{:else}
-		<a href={`/places/${place.id}`} class="flex h-44 items-center justify-center bg-emerald-100 text-4xl">🏔️</a>
+		<a href={`/places/${place.id}`} aria-label={`View ${place.name}`} class="flex h-44 items-center justify-center bg-emerald-100 text-emerald-700">
+			<Mountain size={56} aria-hidden="true" />
+		</a>
 	{/if}
 	<div class="space-y-2 p-4">
 		<div class="flex items-start justify-between gap-2">
 			<a href={`/places/${place.id}`} class="text-lg font-semibold hover:underline">{place.name}</a>
-			{#if place.is_favorite}<span aria-label="Favorite">★</span>{/if}
+			{#if place.is_favorite}<span aria-label="Favorite" class="text-amber-500"><Star size={18} fill="currentColor" aria-hidden="true" /></span>{/if}
 		</div>
-		<p class="flex flex-wrap gap-2 text-sm text-slate-600">
-			{#if place.drive_time_minutes != null}<span>🚗 {place.drive_time_minutes} min</span>{/if}
-			<span>Kid {place.kid_friendly_level}/4</span>
-			<span>Difficulty {place.difficulty_level}/4</span>
-			{#if place.rating != null}<span>★ {place.rating}/5</span>{/if}
+		<p class="flex flex-wrap items-center gap-2 text-sm text-slate-600">
+			{#if place.drive_time_minutes != null}<span class="inline-flex items-center gap-1"><Car size={16} aria-hidden="true" /> {place.drive_time_minutes} min</span>{/if}
+			<span class="inline-flex items-center gap-1"><Baby size={16} aria-hidden="true" /> Kid {place.kid_friendly_level}/4</span>
+			<span class="inline-flex items-center gap-1"><Gauge size={16} aria-hidden="true" /> Difficulty {place.difficulty_level}/4</span>
+			{#if place.rating != null}<span class="inline-flex items-center gap-1"><Star size={16} aria-hidden="true" /> {place.rating}/5</span>{/if}
 		</p>
-		{#if place.winter_closure}<p class="text-sm font-medium text-amber-700">❄️ Winter closure</p>{/if}
+		{#if place.winter_closure}<p class="inline-flex items-center gap-1 text-sm font-medium text-amber-700"><Snowflake size={16} aria-hidden="true" /> Winter closure</p>{/if}
 		{#if place.activities.length}
 			<p class="flex flex-wrap gap-1">
 				{#each place.activities as activity (activity.slug)}
-					<span class="rounded-full bg-emerald-50 px-2 py-0.5 text-xs text-emerald-800">{activity.name}</span>
+					<span class="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-xs text-emerald-800"><ActivityIcon {activity} size={14} />{activity.name}</span>
 				{/each}
 			</p>
 		{/if}

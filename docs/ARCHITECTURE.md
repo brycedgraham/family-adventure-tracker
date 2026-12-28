@@ -6,7 +6,7 @@ Single-curator, self-hosted, mobile-first PWA. Auth is external
 ## Stack
 
 - SvelteKit 3 + Svelte 5 runes + TypeScript strict, `@sveltejs/adapter-node`
-- Tailwind CSS 4, `lucide-svelte`
+- Tailwind CSS 4, `@lucide/svelte`
 - SQLite via `better-sqlite3`, initialized with:
   `PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON; PRAGMA synchronous = NORMAL;`
 - `zod` for every API payload and JSON import; `sharp` + `exifr` for photos;

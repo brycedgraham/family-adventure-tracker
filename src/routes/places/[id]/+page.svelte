@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { goto, invalidateAll } from '$app/navigation';
+	import { Baby, Car, Droplets, Gauge, MapPin, Signal, Snowflake, Toilet, Umbrella } from '@lucide/svelte';
 	import type { VisitLog } from '#lib/types/types.ts';
 
 	let { data } = $props();
@@ -97,14 +98,14 @@
 	</div>
 
 	<div class="grid gap-2 rounded-xl border bg-white p-4 text-sm sm:grid-cols-2">
-		<p>🚗 Drive time: {data.place.drive_time_minutes ?? '—'} min{#if data.place.drive_distance_miles != null} · {data.place.drive_distance_miles} mi{/if}</p>
-		<p>Kid-friendliness: {data.place.kid_friendly_level}/4 · Difficulty: {data.place.difficulty_level}/4</p>
-		<p>Seasons: {data.place.seasonality.join(', ')}{#if data.place.winter_closure} · ❄️ Winter closure{/if}</p>
-		<p>Amenities: {#if data.place.has_restrooms}Restrooms {/if}{#if data.place.has_water_wading}Water/wading {/if}{#if data.place.has_shade}Shade {/if}{#if data.place.has_cell_service}Cell service{/if}</p>
+		<p class="inline-flex items-center gap-1"><Car size={16} aria-hidden="true" /> Drive time: {data.place.drive_time_minutes ?? '—'} min{#if data.place.drive_distance_miles != null} · {data.place.drive_distance_miles} mi{/if}</p>
+		<p class="flex flex-wrap items-center gap-x-3 gap-y-1"><span class="inline-flex items-center gap-1"><Baby size={16} aria-hidden="true" /> Kid-friendliness: {data.place.kid_friendly_level}/4</span><span class="inline-flex items-center gap-1"><Gauge size={16} aria-hidden="true" /> Difficulty: {data.place.difficulty_level}/4</span></p>
+		<p class="inline-flex items-center gap-1">Seasons: {data.place.seasonality.join(', ')}{#if data.place.winter_closure}<span class="inline-flex items-center gap-1 text-amber-700"><Snowflake size={16} aria-hidden="true" /> Winter closure</span>{/if}</p>
+		<p class="flex flex-wrap items-center gap-x-3 gap-y-1">Amenities: {#if data.place.has_restrooms}<span class="inline-flex items-center gap-1"><Toilet size={16} aria-hidden="true" /> Restrooms</span>{/if}{#if data.place.has_water_wading}<span class="inline-flex items-center gap-1"><Droplets size={16} aria-hidden="true" /> Water/wading</span>{/if}{#if data.place.has_shade}<span class="inline-flex items-center gap-1"><Umbrella size={16} aria-hidden="true" /> Shade</span>{/if}{#if data.place.has_cell_service}<span class="inline-flex items-center gap-1"><Signal size={16} aria-hidden="true" /> Cell service</span>{/if}</p>
 		{#if data.place.kid_notes}<p class="sm:col-span-2">Kid notes: {data.place.kid_notes}</p>{/if}
 		{#if data.place.seasonal_notes}<p class="sm:col-span-2">Seasonal notes: {data.place.seasonal_notes}</p>{/if}
 		{#if data.place.latitude != null && data.place.longitude != null}
-			<p class="sm:col-span-2">📍 {data.place.latitude}, {data.place.longitude} · <a class="underline" href={`https://www.google.com/maps/search/?api=1&query=${data.place.latitude},${data.place.longitude}`} target="_blank" rel="noreferrer">Google Maps</a> · <a class="underline" href={`https://maps.apple.com/?ll=${data.place.latitude},${data.place.longitude}`} target="_blank" rel="noreferrer">Apple Maps</a></p>
+			<p class="inline-flex flex-wrap items-center gap-1 sm:col-span-2"><MapPin size={16} aria-hidden="true" /> {data.place.latitude}, {data.place.longitude} · <a class="underline" href={`https://www.google.com/maps/search/?api=1&query=${data.place.latitude},${data.place.longitude}`} target="_blank" rel="noreferrer">Google Maps</a> · <a class="underline" href={`https://maps.apple.com/?ll=${data.place.latitude},${data.place.longitude}`} target="_blank" rel="noreferrer">Apple Maps</a></p>
 		{/if}
 	</div>
 

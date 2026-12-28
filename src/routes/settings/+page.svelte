@@ -1,5 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { ICON_OPTIONS } from '#lib/icons.ts';
+	import ActivityIcon from '#lib/components/ActivityIcon.svelte';
 	import type { Activity } from '#lib/types/types.ts';
 
 	let activities = $state<Activity[]>([]);
@@ -76,7 +78,7 @@
 		<ul class="space-y-2">
 			{#each activities as activity (activity.id)}
 				<li class="flex items-center justify-between rounded-xl border bg-white px-4 py-3">
-					<span>{activity.name} <code class="text-sm text-slate-500">{activity.slug}</code></span>
+					<span class="inline-flex items-center gap-2"><ActivityIcon {activity} /> {activity.name} <code class="text-sm text-slate-500">{activity.slug}</code></span>
 					<button class="text-sm underline" onclick={() => deleteActivity(activity.id)}>Delete</button>
 				</li>
 			{/each}
@@ -84,7 +86,15 @@
 		<form onsubmit={createActivity} class="grid gap-3 rounded-xl border bg-white p-4 sm:grid-cols-4">
 			<label class="block text-sm">Slug<input class="mt-1 w-full rounded border px-2 py-1" required bind:value={slug} placeholder="hiking" /></label>
 			<label class="block text-sm">Name<input class="mt-1 w-full rounded border px-2 py-1" required bind:value={name} /></label>
-			<label class="block text-sm">Icon<input class="mt-1 w-full rounded border px-2 py-1" bind:value={icon} /></label>
+			<label class="block text-sm">Icon
+				<select class="mt-1 w-full rounded border px-2 py-1" bind:value={icon}>
+					<option value="">None (fallback)</option>
+					{#each ICON_OPTIONS as option (option.value)}
+						<option value={option.value}>{option.label}</option>
+					{/each}
+				</select>
+			</label>
+			<div class="flex items-center gap-2 text-sm" aria-live="polite"><ActivityIcon activity={icon || null} /> Preview</div>
 			<label class="block text-sm">Color<input class="mt-1 w-full rounded border px-2 py-1" bind:value={color} /></label>
 			<button class="rounded bg-emerald-700 px-3 py-2 text-white sm:col-span-4">Add tag</button>
 		</form>

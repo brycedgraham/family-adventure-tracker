@@ -15,7 +15,7 @@ This document defines the permanent rules, architecture boundaries, tooling refe
 ## 2. Tech Stack & Coding Standards
 - **Framework:** SvelteKit (latest stable) with **Svelte 5** and TypeScript (strict mode).
   - **Use Svelte 5 Runes exclusively** (`$state`, `$derived`, `$effect`, `$props`, `$bindable`). Do **not** use legacy Svelte 4 patterns (`export let`, `$:` reactive statements, `createEventDispatcher`).
-- **Styling & Icons:** Tailwind CSS + `lucide-svelte`.
+- **Styling & Icons:** Tailwind CSS + `@lucide/svelte`.
 - **Adapter:** `@sveltejs/adapter-node` for self-hosted Docker deployment.
 - **Database:** SQLite via `better-sqlite3` (with Drizzle ORM or clean SQL migration files).
   - Always initialize SQLite with:
