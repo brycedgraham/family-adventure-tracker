@@ -10,21 +10,42 @@
 	}
 	let { filters, activities, onapply }: Props = $props();
 
-	let maxDrive = $state<number | null>(filters.max_drive_time);
-	let minKid = $state<number | null>(filters.min_kid_friendly);
-	let maxDifficulty = $state<number | null>(filters.max_difficulty);
-	let selectedActivities = $state<string[]>([...filters.activities]);
-	let activityMatch = $state<'any' | 'all'>(filters.activity_match);
-	let seasons = $state<Season[]>([...filters.seasons]);
-	let costLevels = $state<CostLevel[]>([...filters.cost_levels]);
-	let hasRestrooms = $state(filters.has_restrooms);
-	let hasWaterWading = $state(filters.has_water_wading);
-	let hasShade = $state(filters.has_shade);
-	let hasCellService = $state(filters.has_cell_service);
-	let hideWinterClosures = $state(filters.hide_winter_closures);
-	let favoritesOnly = $state(filters.favorites_only);
-	let query = $state(filters.q);
-	let sort = $state<PlaceFilters['sort']>(filters.sort);
+	// Draft edits are local until Apply; re-sync from the prop whenever the
+	// loaded filters change (e.g. after Apply navigates and reloads data).
+	// $effect.pre runs before paint, so the drawer never shows stale defaults.
+	let maxDrive = $state<number | null>(null);
+	let minKid = $state<number | null>(null);
+	let maxDifficulty = $state<number | null>(null);
+	let selectedActivities = $state<string[]>([]);
+	let activityMatch = $state<'any' | 'all'>('any');
+	let seasons = $state<Season[]>([]);
+	let costLevels = $state<CostLevel[]>([]);
+	let hasRestrooms = $state(false);
+	let hasWaterWading = $state(false);
+	let hasShade = $state(false);
+	let hasCellService = $state(false);
+	let hideWinterClosures = $state(false);
+	let favoritesOnly = $state(false);
+	let query = $state('');
+	let sort = $state<PlaceFilters['sort']>('drive_time');
+
+	$effect.pre(() => {
+		maxDrive = filters.max_drive_time;
+		minKid = filters.min_kid_friendly;
+		maxDifficulty = filters.max_difficulty;
+		selectedActivities = [...filters.activities];
+		activityMatch = filters.activity_match;
+		seasons = [...filters.seasons];
+		costLevels = [...filters.cost_levels];
+		hasRestrooms = filters.has_restrooms;
+		hasWaterWading = filters.has_water_wading;
+		hasShade = filters.has_shade;
+		hasCellService = filters.has_cell_service;
+		hideWinterClosures = filters.hide_winter_closures;
+		favoritesOnly = filters.favorites_only;
+		query = filters.q;
+		sort = filters.sort;
+	});
 
 	function apply() {
 		onapply({

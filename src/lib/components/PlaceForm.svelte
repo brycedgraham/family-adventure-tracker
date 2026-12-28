@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { untrack } from 'svelte';
 	import { Droplets, MapPin, Navigation, Signal, Snowflake, Star, Toilet, Umbrella } from '@lucide/svelte';
 	import ActivityIcon from './ActivityIcon.svelte';
 	import PinDropPicker from './PinDropPicker.svelte';
@@ -11,28 +12,33 @@
 	}
 	let { initial, activities, onsubmit }: Props = $props();
 
-	let name = $state(initial?.name ?? '');
-	let description = $state(initial?.description ?? '');
-	let address = $state(initial?.address ?? '');
-	let latitude = $state(initial?.latitude ?? null);
-	let longitude = $state(initial?.longitude ?? null);
-	let driveTime = $state(initial?.drive_time_minutes ?? null);
-	let driveDistance = $state(initial?.drive_distance_miles ?? null);
-	let kidLevel = $state(initial?.kid_friendly_level ?? 3);
-	let difficulty = $state(initial?.difficulty_level ?? 2);
-	let kidNotes = $state(initial?.kid_notes ?? '');
-	let seasonalNotes = $state(initial?.seasonal_notes ?? '');
-	let rating = $state(initial?.rating ?? null);
-	let costLevel = $state(initial?.cost_level ?? '');
-	let externalUrl = $state(initial?.external_url ?? '');
-	let isFavorite = $state(initial?.is_favorite ?? false);
-	let winterClosure = $state(initial?.winter_closure ?? false);
-	let hasRestrooms = $state(initial?.has_restrooms ?? false);
-	let hasWaterWading = $state(initial?.has_water_wading ?? false);
-	let hasShade = $state(initial?.has_shade ?? false);
-	let hasCellService = $state(initial?.has_cell_service ?? false);
-	let seasons = $state<Season[]>(initial?.seasonality ?? ['spring', 'summer', 'fall', 'winter']);
-	let selectedActivities = $state<string[]>(initial?.activities.map((a) => a.slug) ?? []);
+	// One-time form initialization: the form is created per place (new/edit
+	// routes mount a fresh component), so snapshot `initial` once and seed
+	// every field from that snapshot instead of re-reading the prop.
+	const initialPlace = untrack(() => initial);
+
+	let name = $state(initialPlace?.name ?? '');
+	let description = $state(initialPlace?.description ?? '');
+	let address = $state(initialPlace?.address ?? '');
+	let latitude = $state(initialPlace?.latitude ?? null);
+	let longitude = $state(initialPlace?.longitude ?? null);
+	let driveTime = $state(initialPlace?.drive_time_minutes ?? null);
+	let driveDistance = $state(initialPlace?.drive_distance_miles ?? null);
+	let kidLevel = $state(initialPlace?.kid_friendly_level ?? 3);
+	let difficulty = $state(initialPlace?.difficulty_level ?? 2);
+	let kidNotes = $state(initialPlace?.kid_notes ?? '');
+	let seasonalNotes = $state(initialPlace?.seasonal_notes ?? '');
+	let rating = $state(initialPlace?.rating ?? null);
+	let costLevel = $state(initialPlace?.cost_level ?? '');
+	let externalUrl = $state(initialPlace?.external_url ?? '');
+	let isFavorite = $state(initialPlace?.is_favorite ?? false);
+	let winterClosure = $state(initialPlace?.winter_closure ?? false);
+	let hasRestrooms = $state(initialPlace?.has_restrooms ?? false);
+	let hasWaterWading = $state(initialPlace?.has_water_wading ?? false);
+	let hasShade = $state(initialPlace?.has_shade ?? false);
+	let hasCellService = $state(initialPlace?.has_cell_service ?? false);
+	let seasons = $state<Season[]>([...(initialPlace?.seasonality ?? ['spring', 'summer', 'fall', 'winter'])]);
+	let selectedActivities = $state<string[]>(initialPlace?.activities.map((a) => a.slug) ?? []);
 	let mapsLink = $state('');
 	let message = $state('');
 	let busy = $state(false);
